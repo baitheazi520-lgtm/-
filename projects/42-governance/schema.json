@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DataGovernancePolicy",
+  "type": "object",
+  "properties": {
+    "data_classification": { "type": "object" },
+    "retention_policy": {
+      "type": "object",
+      "properties": {
+        "data_type": { "type": "string" },
+        "retention_days": { "type": "number" }
+      },
+      "required": ["data_type", "retention_days"]
+    }
+  },
+  "required": ["data_classification", "retention_policy"]
+}
