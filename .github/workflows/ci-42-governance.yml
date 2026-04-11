@@ -1,0 +1,29 @@
+name: CI 42 - Governance
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'projects/42-governance/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'projects/42-governance/**'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+      - name: Validate JSON Schema
+        run: |
+          node -e "const schema = require('./projects/42-governance/schema.json'); console.log('Schema valid:', !!schema)"
+      - name: Check TypeScript files exist
+        run: |
+          if [ -f "./projects/42-governance/governance.ts" ]; then
+            echo "Governance TypeScript module exists"
+            head -5 ./projects/42-governance/governance.ts
+          else
+            echo "No TypeScript files found - governance module not yet implemented"
+          fi

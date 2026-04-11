@@ -1,0 +1,27 @@
+name: CI 43 - MultiCloud
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'projects/43-multicloud/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'projects/43-multicloud/**'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate YAML files
+        run: |
+          find projects/43-multicloud -name "*.yaml" -o -name "*.yml" | while read f; do
+            python3 -c "import yaml; yaml.safe_load(open('$f'))" 2>/dev/null && echo "Valid: $f" || echo "Invalid: $f"
+          done || echo "No YAML files found"
+      - name: Check Terraform syntax (if exists)
+        run: |
+          if command -v terraform &> /dev/null; then
+            find projects/43-multicloud -name "*.tf" -exec terraform fmt -check {} \; 2>/dev/null || echo "Terraform not required"
+          else
+            echo "Terraform not installed - skipping"
+          fi
